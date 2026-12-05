@@ -6,8 +6,10 @@
 #   vLLM  = vllm/vllm-openai-rocm:minimax-m31-flash-75bc8cf1 + vllm-project/vllm#70775 (merged; UMBP block-outer page
 #           copied as one range per block) + #71187 (lazy-offload recheck on a background thread) + #71591 (torch
 #           caching-allocator cap next to the non-extensible KV cache).
-#   MoRI  = 1.2.6.dev0 94c7f60f with the SSD tier fixes of ROCm/mori#1116 (the UMBP standalone server binary ships in
-#           the MoRI package).
+#   MoRI  = ROCm/mori main at 5d50b4b6 or later, built with BUILD_UMBP=ON (the UMBP standalone server binary ships in
+#           the MoRI package). The points below ran on a MoRI build with the SSD-tier fixes of ROCm/mori#1116; c96 on
+#           plain upstream main 5d50b4b6 gave 119,858 tok/s/GPU / 38.2 / TTFT p90 2.15 s, with no SSD write or
+#           demotion failure in the pool log (within the 3-6 % run-to-run spread of c96), so #1116 is not required.
 # Measured (tok/s/GPU, P90 E2E interactivity, TTFT p90): c8 17,198 / 358.6 / 0.31 s; c32 63,502 / 174.5 / 0.45 s;
 # c64 111,688 / 85.0 / 0.81 s; c96 121,424 / 45.0 / 1.73 s.
 base:

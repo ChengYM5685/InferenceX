@@ -974,8 +974,8 @@ minimaxm31flash-fp4-mi355x-vllm-agentic-dspark:
       - { gpus-per-worker: 4, tp: 4, kv-offloading: dram, kv-offload-backend: { name: vllm-simple }, spec-decoding: mtp, conc-list: [32, 64], srt-recipe: agentic.yaml }
 
 # Single-node TP4 with KV offload to a UMBP standalone pool (DRAM 64 GB + NVMe SSD 2 TB); recipe agentic-umbp-ssd.yaml.
-# Image: the 75bc8cf1 image lacks vllm-project/vllm#71187 / #71591 and the MoRI SSD-tier fixes; replace it with an
-# image that has them (see the recipe header) before submitting.
+# Image: the 75bc8cf1 image lacks vllm-project/vllm#71187 / #71591 and a MoRI with UMBP at ROCm/mori main 5d50b4b6 or
+# later; replace it with an image that has them (see the recipe header) before submitting.
 minimaxm31flash-fp4-mi355x-vllm-agentic-dspark-umbp-ssd:
   image: vllm/vllm-openai-rocm:minimax-m31-flash-75bc8cf1@sha256:f8e8ab239e5edb7c3070c5802fc7fc0cbb889513bf81183dfc98ce1c77e1dfe1
   model: amd/MiniMax-M3.1-Flash-Quark-MXFP4
